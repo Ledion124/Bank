@@ -16,6 +16,7 @@ zuerst die Tests committet (`test(sprintN): …`), danach der Code (`feat(sprint
 | 3 | Kontotypen / Vererbung | Louis Engel, Silvan Castelberg | #2, #3 → `sprint-3`, #4 → `main` | ✅ in `main` |
 | 4 | Factory Pattern | Ledion Sakaj (Tests), Louis Engel | #5, #6 → `sprint-4`, #7 → `main` | ✅ in `main` |
 | 5 | Singleton Pattern | Silvan Castelberg | #8 (`sprint-5` → `main`) | ✅ in `main` |
+| 6 | Backend: REST-API mit Spring Boot | Ledion Sakaj, Louis Engel, Silvan Castelberg | – | 🚧 in Arbeit |
 
 ## Sprint 1 – Baseline
 
@@ -79,3 +80,14 @@ Auftrag: `05-Exercise-singleton-pattern.md`
   - Klassendiagramm auf Sprint 5 nachgeführt.
 - **Wer:** Silvan Castelberg.
 - **PR:** #8 (`sprint-5` → `main`).
+
+## Sprint 6 – Backend (REST-API)
+
+Auftrag: `10-Exercise-build-the-be.md`
+
+- **Entscheidungen im Team:**
+  - Ein unbekanntes Konto ergibt `404` über eine eigene `AccountNotFoundException`
+    (bisher `InvalidAmountException`, die nicht von einem falschen Betrag zu unterscheiden war).
+  - Das Datum kommt über HTTP als ISO-8601-Zeitstempel. Fehlt es, gilt der aktuelle Zeitpunkt.
+    Erst der Service wandelt es in `Scheduled` um.
+  - Beträge sind auch in der API ganze Zahlen in Millirappen (1 CHF = 100 000).
