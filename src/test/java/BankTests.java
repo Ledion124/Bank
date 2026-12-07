@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import ch.bbw.exceptions.AccountNotFoundException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
@@ -304,5 +305,19 @@ public class BankTests {
      */
     private List<Long> balancesOf(List<Account> accounts) {
         return accounts.stream().map(Account::getBalance).toList();
+    }
+
+    /**
+     * Eine Kontonummer, die es nicht gibt, muss eine AccountNotFoundException auslösen.
+     */
+    @Test
+    public void testUnknownAccount() {
+        Bank bank = Bank.getInstance();
+
+        String unknownId = "S-999999";
+        assertThrows(AccountNotFoundException.class, () -> bank.getAccount(unknownId));
+        assertThrows(AccountNotFoundException.class, () -> bank.getBalance(unknownId));
+        assertThrows(AccountNotFoundException.class, () -> bank.deposit(unknownId, Scheduled.now(), 100));
+        assertThrows(AccountNotFoundException.class, () -> bank.withdraw(unknownId, Scheduled.now(), 100));
     }
 }
