@@ -1,6 +1,5 @@
 package ch.bbw.exceptions;
 
-
 /**
  * Wird geworfen, wenn es zu einer Kontonummer kein Konto gibt.
  *
@@ -12,14 +11,14 @@ package ch.bbw.exceptions;
  * @author Ledion Sakaj
  * @version 1.0
  */
-public class AccountNotFoundException extends RuntimeException{
+public class AccountNotFoundException extends RuntimeException {
 
     /**
      * Erzeugt die Exception mit einer Fehlermeldung.
      *
      * @param message beschreibt, welche Kontonummer nicht gefunden wurde
      */
-    public AccountNotFoundException(String message){
+    public AccountNotFoundException(String message) {
         super(message);
     }
 }

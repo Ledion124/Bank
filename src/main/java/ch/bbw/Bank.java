@@ -234,9 +234,9 @@ public class Bank {
      *
      * @param id die Kontonummer
      * @return long der Kontostand des Kontos
-     * @throws InvalidAmountException falls es kein Konto mit dieser Kontonummer gibt
+     * @throws AccountNotFoundException falls es kein Konto mit dieser Kontonummer gibt
      */
-    public long getBalance(String id) throws InvalidAmountException {
+    public long getBalance(String id) {
         return getAccount(id).getBalance();
     }
 
@@ -247,7 +247,8 @@ public class Bank {
      * @param id     die Kontonummer
      * @param date   das Transaktionsdatum
      * @param amount der einzuzahlende Betrag
-     * @throws InvalidAmountException falls das Konto nicht existiert oder der Betrag nicht grösser als 0 ist
+     * @throws AccountNotFoundException falls es kein Konto mit dieser Kontonummer gibt
+     * @throws InvalidAmountException falls der Betrag nicht grösser als 0 ist
      * @throws InvalidDateException   falls das Datum in der Vergangenheit liegt
      */
     public void deposit(String id, Scheduled date,
@@ -265,7 +266,8 @@ public class Bank {
      * @param date   das Transaktionsdatum
      * @param amount der einzuzahlende Betrag
      * @param text   der Buchungstext
-     * @throws InvalidAmountException falls das Konto nicht existiert oder der Betrag nicht grösser als 0 ist
+     * @throws AccountNotFoundException falls es kein Konto mit dieser Kontonummer gibt
+     * @throws InvalidAmountException falls der Betrag nicht grösser als 0 ist
      * @throws InvalidDateException   falls das Datum in der Vergangenheit liegt
      */
     public void deposit(String id, Scheduled date, long amount, String text)
@@ -283,7 +285,8 @@ public class Bank {
      * @param date   das Transaktionsdatum
      * @param amount der abzuhebende Betrag
      * @return der neue Saldo des Kontos
-     * @throws InvalidAmountException falls das Konto nicht existiert, der Betrag nicht grösser als 0 ist
+     * @throws AccountNotFoundException falls es kein Konto mit dieser Kontonummer gibt
+     * @throws InvalidAmountException falls der Betrag nicht grösser als 0 ist
      *                                oder die Regel des Kontotyps verletzt wird (z.B. Überziehen)
      * @throws InvalidDateException   falls das Datum in der Vergangenheit liegt
      */
@@ -303,7 +306,8 @@ public class Bank {
      * @param amount der abzuhebende Betrag
      * @param text   der Buchungstext
      * @return der neue Saldo des Kontos
-     * @throws InvalidAmountException falls das Konto nicht existiert, der Betrag nicht grösser als 0 ist
+     * @throws AccountNotFoundException falls es kein Konto mit dieser Kontonummer gibt
+     * @throws InvalidAmountException falls der Betrag nicht grösser als 0 ist
      *                                oder die Regel des Kontotyps verletzt wird (z.B. Überziehen)
      * @throws InvalidDateException   falls das Datum in der Vergangenheit liegt
      */
@@ -347,14 +351,14 @@ public class Bank {
      *
      * @param id die Kontonummer
      * @return das Konto
-     * @throws InvalidAmountException falls es kein Konto mit dieser Kontonummer gibt
+     * @throws AccountNotFoundException falls es kein Konto mit dieser Kontonummer gibt
      */
-    public Account getAccount(String id) throws InvalidAmountException {
+    public Account getAccount(String id) {
 
         var account = Optional.ofNullable(accounts.get(id));
 
         if (account.isEmpty()) {
-            throw new InvalidAmountException("Invalid bank id");
+            throw new AccountNotFoundException("Kein Konto mit der Nummer " + id);
         }
 
         return account.get();
